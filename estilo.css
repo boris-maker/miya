@@ -4,9 +4,8 @@
    · Courier fina, redonda: el texto.
    · La misma en CAJA ALTA: los nombres propios (cuentas, personas, sitios), los títulos y el énfasis.
    · La misma en itálica: solo los títulos de documentos y obras.
-   · Palo seco negro, apilado: el sello al pie, como los de la hoja; la barra va a máquina.
+   · Todo a máquina: también la marca, arriba en un renglón y al pie apilada.
    No hay negrita de máquina ni color; la jerarquía la hacen las variantes, las reglas y las columnas. */
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Cutive+Mono&display=swap");
 :root {
   --papel: #f7f6f3;
   --hoja: #f7f6f3;
@@ -19,8 +18,7 @@
   --parte: var(--tinta-2);
   --fuente: var(--tinta-3);
   --disputa: var(--tinta);
-  --mono: "Courier New", "Nimbus Mono PS", "Cutive Mono", Courier, monospace;
-  --marca: Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Courier New", "Nimbus Mono PS", "Liberation Mono", Courier, monospace;
   --serif: var(--mono);
   --t: 16px;
   --t-s: var(--t);
@@ -31,7 +29,8 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--papel); color: var(--tinta); font: var(--t)/var(--linea) var(--mono); }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: var(--t)/var(--linea) var(--mono);
+  min-height: 100vh; display: flex; flex-direction: column; }
 a { color: inherit; text-decoration-color: currentColor; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 code { font: 0.92em var(--mono); background: none; padding: 0; border: 0; }
@@ -71,10 +70,11 @@ input[type=checkbox], input[type=radio] { accent-color: var(--tinta); }
 .menu nav a:hover, .menu nav a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 body:has(.menu[open]) { overflow: hidden; }
 
-main { max-width: 980px; margin: 0 auto; padding: 28px 24px 64px; }
+/* la hoja ocupa toda la pantalla: el pie siempre contra el borde de abajo */
+main { flex: 1 0 auto; width: 100%; max-width: 980px; margin: 0 auto; padding: 28px 24px 64px; }
 footer { border-top: 1px solid var(--tinta); padding: 12px max(24px, calc((100vw - 980px) / 2 + 24px)); font: var(--t)/var(--linea) var(--mono); color: var(--tinta);
   display: flex; justify-content: space-between; align-items: flex-start; gap: 3ch; text-align: left; }
-footer::after { content: "ATLAS\A MIYA"; white-space: pre; flex: none; font: 900 15px/.9 var(--marca); letter-spacing: -.01em; }
+footer::after { content: "ATLAS\A MIYA"; white-space: pre; flex: none; text-align: right; font: var(--t)/var(--linea) var(--mono); }
 
 /* títulos: mismo cuerpo que el texto; los distingue la caja alta */
 h1 { font: var(--t)/var(--linea) var(--mono); text-transform: uppercase; margin: 6px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--tinta); }
@@ -116,7 +116,9 @@ a.ent:hover, a.ent:focus-visible { text-decoration: underline; }
 .hero { padding-bottom: 4px; }
 
 /* secciones plegables de la portada: arrancan cerradas; la flecha gira al abrir */
-.resto { margin-top: 36px; }
+/* portada: el índice baja hasta apoyarse en el pie */
+main:has(> .resto) { display: flex; flex-direction: column; padding-bottom: 28px; }
+.resto { margin-top: auto; padding-top: 36px; }
 .resto > section { border-top: 1px solid var(--tinta); }
 .resto > section:last-of-type { border-bottom: 1px solid var(--tinta); }
 .resto > p.meta { margin-top: 14px; }
