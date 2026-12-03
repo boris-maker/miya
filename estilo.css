@@ -47,9 +47,9 @@ input[type=checkbox], input[type=radio] { accent-color: var(--tinta); }
 .marca { text-decoration: none; text-transform: uppercase; }
 .marca b { font-weight: 400; }
 .top nav { display: flex; gap: 0 2ch; flex-wrap: wrap; }
-.top nav a { text-decoration: none; color: var(--tinta); }
+.top nav a { text-decoration: none; color: var(--tinta); text-transform: uppercase; }
 .top nav a:hover { text-decoration: underline; }
-.top nav a[aria-current] { text-transform: uppercase; }
+.top nav a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
 
 main { max-width: 980px; margin: 0 auto; padding: 28px 24px 64px; }
 footer { border-top: 1px solid var(--tinta); padding: 12px max(24px, calc((100vw - 980px) / 2 + 24px)); font: var(--t-s)/var(--linea) var(--mono); color: var(--tinta); }
