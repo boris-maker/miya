@@ -56,7 +56,7 @@ footer { border-top: 1px solid var(--tinta); padding: 12px max(24px, calc((100vw
 
 /* títulos: mismo cuerpo que el texto; los distingue la caja alta */
 h1 { font: var(--t)/1.35 var(--mono); text-transform: uppercase; margin: 6px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--tinta); }
-h2 { font: var(--t)/1.35 var(--mono); text-transform: uppercase; text-align: center; color: var(--tinta);
+h2 { font: var(--t)/1.35 var(--mono); text-transform: uppercase; text-align: left; color: var(--tinta);
   border-top: 1px solid var(--tinta); padding-top: 8px; margin: 36px 0 16px; }
 h3 { font: var(--t)/1.35 var(--mono); text-transform: uppercase; }
 .lead { font-size: var(--t); color: var(--tinta); max-width: 46rem; }
@@ -89,6 +89,21 @@ a.ent { text-decoration-style: dotted; }
 .grilla span:not(.tipo) { display: block; font-size: var(--t); color: var(--tinta-2); }
 
 .hero { padding-bottom: 4px; }
+
+/* secciones plegables de la portada: arrancan cerradas; la flecha gira al abrir */
+.resto { margin-top: 36px; }
+.resto > section { border-top: 1px solid var(--tinta); }
+.resto > section:last-of-type { border-bottom: 1px solid var(--tinta); }
+.plegable > summary { list-style: none; cursor: pointer; padding: 8px 0; }
+.plegable > summary::-webkit-details-marker { display: none; }
+.plegable > summary h2 { display: inline; margin: 0; padding: 0; border: 0; }
+.plegable > summary h2::before { content: "→"; display: inline-block; width: 1ch; margin-right: 1ch; transition: transform .15s; }
+.plegable[open] > summary h2::before { transform: rotate(90deg); }
+.plegable > summary:hover h2, .plegable > summary:focus-visible h2 { text-decoration: underline; text-underline-offset: 3px; }
+.plegable > summary:focus-visible { outline: 1px dotted var(--tinta); outline-offset: 2px; }
+.plegable[open] > summary { margin-bottom: 8px; }
+.plegable[open] { padding-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { .plegable > summary h2::before { transition: none; } }
 .hero h1 { font-size: var(--t); }
 
 /* relaciones */
